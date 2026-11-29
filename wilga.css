@@ -7,27 +7,32 @@
   color-scheme: light;
   /* tokeny wg przewodnika */
   --bg: #ffffff;
-  --sidebar-bg: #f8fafc;
+  --sidebar-bg: #F8F7F3;
   --surface: #ffffff;
   --surface-subtle: #f8fafc;
   --surface-muted: #f1f5f9;
-  --border: #e2e8f0;
-  --border-strong: #cbd5e1;
-  --text: #0f172a;
-  --text-muted: #475569;
-  --accent: #2d6a4f;          /* Zieleń Wilgi jako akcent: 10%, nigdy tło dużej powierzchni */
-  --accent-hover: #1e3a2f;
+  /* Core (EDITORIAL-DESIGN-SYSTEM.md, 29.11.2026): Ink, Paper, Forest, Brick, Archive, Muted, Border; kontrasty sprawdzone:
+     Ink 16,7:1, Forest 6,3:1, Brick 5,8:1 na bieli; Muted przyciemniony z #68736D do #58625C (6,3:1 na bieli, 5,9:1 na Paper) dla starszych czytelników;
+     Archive #A99C84 (2,7:1) tylko na tła i znaki, nigdy na tekst */
+  --ink: #17201D; --paper: #F8F7F3; --forest: #276B55; --brick: #B53B2D; --archive: #A99C84; --rule: #D9DED9;
+  --serif: "IBM Plex Serif", Georgia, "Times New Roman", serif;
+  --border: #D9DED9;
+  --border-strong: #b6bfb9;
+  --text: #17201D;
+  --text-muted: #58625C;
+  --accent: #276B55;          /* Forest: kolor identyfikacyjny Wilgi (linki, przycisk główny, znak), nie tło dużej powierzchni */
+  --accent-hover: #1b4d3d;
   --accent-on: #ffffff;
-  --accent-soft: rgb(45 106 79 / 11%);
-  --focus: #2d6a4f;
+  --accent-soft: rgb(39 107 85 / 11%);
+  --focus: #276B55;
   --shadow-sm: 0 1px 2px rgb(15 23 42 / 5%), 0 6px 16px rgb(15 23 42 / 6%);
   --shadow-md: 0 2px 4px rgb(15 23 42 / 6%), 0 14px 28px rgb(15 23 42 / 10%);
   --font: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
-  --radius-pill: 999px;
-  --radius-card: 18px;
-  --radius-inset: 14px;
-  --radius-field: 12px;
+  --radius-pill: 8px;     /* nazwa historyczna: od P1.3 przyciski i przełączniki mają 8 px, nie pigułkę */
+  --radius-card: 0px;     /* działy oddzielają linie, nie zaokrąglone karty */
+  --radius-inset: 0px;
+  --radius-field: 4px;
   /* stany semantyczne: zawsze z drugim nośnikiem (tekst, ikona) */
   --warning: #92400e; --warning-dot: #d97706; --warning-soft: rgb(217 119 6 / 14%);
   --danger: #b91c1c; --danger-dot: #dc2626; --danger-soft: rgb(220 38 38 / 12%);
@@ -37,35 +42,14 @@
   --wilga: var(--accent);
   --wilga-hover: var(--accent-hover);
   --on-wilga: var(--accent-on);
-  --link: #2d6a4f;
+  --link: #276B55;
   --surface-2: var(--surface-muted);
   --surface-3: var(--surface-subtle);
   --muted: var(--text-muted);
   --edge: transparent;
   --shadow: var(--shadow-sm);
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    --bg: #0f172a; --sidebar-bg: #111c31; --surface: #1e293b; --surface-muted: #273449; --border: #334155;
-    --text: #f1f5f9; --text-muted: #94a3b8;
-    --accent: #2d6a4f; --accent-on: #ffffff; --accent-soft: rgb(116 198 157 / 14%); --focus: #74c69d;
-    --shadow-sm: 0 1px 2px rgb(0 0 0 / 45%), 0 8px 20px rgb(0 0 0 / 40%);
-    --shadow-md: 0 2px 6px rgb(0 0 0 / 50%), 0 16px 36px rgb(0 0 0 / 55%);
-    --accent-hover: #3a8463; --link: #74c69d; --surface-subtle: #172033; --border-strong: #475569; --edge: #334155;
-    --warning: #fbbf24; --warning-soft: rgb(251 191 36 / 16%); --danger: #fca5a5; --danger-soft: rgb(248 113 113 / 16%);
-  }
-}
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --bg: #0f172a; --sidebar-bg: #111c31; --surface: #1e293b; --surface-muted: #273449; --border: #334155;
-  --text: #f1f5f9; --text-muted: #94a3b8;
-  --accent: #2d6a4f; --accent-on: #ffffff; --accent-soft: rgb(116 198 157 / 14%); --focus: #74c69d;
-  --shadow-sm: 0 1px 2px rgb(0 0 0 / 45%), 0 8px 20px rgb(0 0 0 / 40%);
-  --shadow-md: 0 2px 6px rgb(0 0 0 / 50%), 0 16px 36px rgb(0 0 0 / 55%);
-  --accent-hover: #3a8463; --link: #74c69d; --surface-subtle: #172033; --border-strong: #475569; --edge: #334155;
-  --warning: #fbbf24; --warning-soft: rgb(251 191 36 / 16%); --danger: #fca5a5; --danger-soft: rgb(248 113 113 / 16%);
-}
+/* ciemny motyw usunięty 29.11.2026 (P1.3): strony zawsze jasne, ciemny tylko na mapie dla służb (jej własny styl) */
 
 /* reset i tło: tylko strony ze wspólnym paskiem (mapa dla służb ma własny układ w content-box i zostaje bez zmian);
    :where() = zerowa specyficzność, więc lokalne ustawienia body (np. rozmiar tekstu historii) wygrywają */
@@ -94,49 +78,67 @@ a { color: var(--link); text-underline-offset: 3px; }
   color: var(--text); text-decoration: none;
   font-weight: 600; font-size: 15px; letter-spacing: -0.01em; white-space: nowrap;
 }
-.wilga-brand small { display: none; }
+.wilga-brand > span { font-family: var(--serif); font-weight: 600; font-size: 17px; letter-spacing: -0.01em; }
+.wilga-brand small { display: none; font-family: var(--font); }
 .wilga-znak { width: 40px; height: 25px; color: var(--link); flex: none; }
 .wilga-nav { display: flex; align-items: center; gap: 4px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
 .wilga-nav a {
-  display: flex; align-items: center; min-height: 36px;
-  padding: 0 14px; border-radius: 999px;
-  color: var(--text-muted); text-decoration: none;
-  font-size: 14px; font-weight: 500; white-space: nowrap;
+  display: flex; align-items: center; min-height: 44px;
+  padding: 0 12px; border-radius: 0;
+  color: var(--ink); text-decoration: none;
+  font-size: 14.5px; font-weight: 500; white-space: nowrap;
 }
-.wilga-nav a:hover { color: var(--text); background: var(--surface-muted); }
-.wilga-nav a[aria-current="page"] { color: var(--link); background: var(--accent-soft); font-weight: 600; }
+.wilga-nav a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
+.wilga-nav a[aria-current="page"] { font-weight: 700; box-shadow: inset 0 -3px 0 var(--ink); }
+/* telefon: przycisk „Menu” otwiera listę pod paskiem (wilga-pasek.js, tylko przy dłuższym menu) */
+.wilga-menu { display: none; }
+@media (max-width: 879px) {
+  .wilga-bar:has(.wilga-menu) { justify-content: space-between; }
+  .wilga-menu { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 2px solid var(--ink); border-radius: 8px; background: #fff; color: var(--ink); font: 600 15px var(--font); cursor: pointer; }
+  .wilga-menu svg { width: 20px; height: 20px; }
+  .wilga-menu[aria-expanded="true"] { background: var(--ink); color: #fff; }
+  .wilga-bar:has(.wilga-menu) .wilga-nav { display: none; }
+  .wilga-bar:has(.wilga-menu[aria-expanded="true"]) .wilga-nav {
+    display: flex; flex-direction: column; align-items: stretch; position: absolute; top: var(--bar-h); left: 0; right: 0;
+    max-height: calc(100vh - var(--bar-h)); overflow-y: auto; padding: 8px 16px 16px;
+    background: var(--paper); border-bottom: 4px solid var(--ink);
+  }
+  .wilga-bar:has(.wilga-menu[aria-expanded="true"]) .wilga-nav a { min-height: 48px; font-size: 17px; border-bottom: 1px solid var(--rule); }
+  .wilga-bar:has(.wilga-menu[aria-expanded="true"]) .wilga-nav a[aria-current="page"] { box-shadow: inset 4px 0 0 var(--ink); padding-left: 16px; }
+}
 .wilga-stopka { display: none; }
 @media (max-width: 520px) {
   .wilga-bar { gap: 8px; padding: 0 10px; }
   .wilga-brand > span { display: none; }
-  .wilga-nav a { padding: 0 11px; font-size: 13.5px; }
+  .wilga-nav a { padding: 0 10px; font-size: 14px; }
 }
 @media (min-width: 880px) {
   :root:has(body > .wilga-bar) { --bar-h: 0px; }
   body:has(> .wilga-bar) { padding-left: var(--side-w); }
   .wilga-bar {
     position: fixed; inset: 0 auto 0 0; width: var(--side-w); height: 100vh;
-    flex-direction: column; align-items: stretch; gap: 28px;
+    flex-direction: column; align-items: stretch; gap: 20px;
     padding: 24px 16px 20px;
     background: var(--sidebar-bg); backdrop-filter: none;
-    box-shadow: 1px 0 0 var(--border);
+    box-shadow: 1px 0 0 var(--rule);
     overflow-y: auto;
   }
-  .wilga-brand { padding: 0 8px; gap: 12px; white-space: normal; }
+  .wilga-brand { padding: 0 8px 18px; gap: 12px; white-space: normal; border-bottom: 3px double var(--ink); }
   .wilga-brand > span { display: flex; flex-direction: column; line-height: 1.25; }
   .wilga-brand small { display: block; font-size: 13px; font-weight: 400; color: var(--text-muted); letter-spacing: 0; }
   .wilga-znak { width: 44px; height: 28px; }
   .wilga-nav { flex-direction: column; align-items: stretch; overflow: visible; }
-  .wilga-nav a { min-height: 40px; padding: 0 14px; font-size: 14.5px; }
+  .wilga-nav a { min-height: 44px; padding: 0 12px; font-size: 15px; border-bottom: 1px solid var(--rule); }
+  .wilga-nav a[aria-current="page"] { box-shadow: inset 4px 0 0 var(--ink); padding-left: 16px; }
   .wilga-stopka { display: block; margin: auto 0 0; padding: 0 8px; font-size: 13px; line-height: 1.5; color: var(--text-muted); }
   .wilga-stopka a { color: inherit; }
   /* zwijanie paska bocznego (wilga-pasek.js) */
   :root { --wilga-zwijany: 1; }
-  .wilga-zwin, .wilga-otworz { display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; color: var(--text); cursor: pointer; }
+  .wilga-zwin, .wilga-otworz { display: grid; place-items: center; padding: 0; border: 0; border-radius: 8px; color: var(--text); cursor: pointer; }
   .wilga-zwin { position: absolute; top: 18px; right: 12px; width: 36px; height: 36px; background: transparent; }
   .wilga-zwin:hover { background: var(--surface-muted); }
   .wilga-zwin svg, .wilga-otworz svg { width: 22px; height: 22px; }
-  .wilga-otworz { display: none; position: fixed; top: 12px; left: 12px; z-index: 60; width: 44px; height: 44px; background: var(--surface); box-shadow: var(--shadow-md); }
+  .wilga-otworz { display: none; position: fixed; top: 12px; left: 12px; z-index: 60; width: 44px; height: 44px; background: #fff; border: 2px solid var(--ink); }
   .wilga-otworz:hover { background: var(--surface-muted); }
   .wilga-zwin:focus-visible, .wilga-otworz:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
   :root[data-pasek-zwiniety] body:has(> .wilga-bar) { padding-left: 0; }
@@ -145,70 +147,69 @@ a { color: var(--link); text-underline-offset: 3px; }
 }
 @media (max-width: 879px) { .wilga-zwin, .wilga-otworz { display: none; } }
 
-/* Przyciski: pigułki */
+/* Przyciski: ramka 2 px, 8 px zaokrąglenia, odwrócenie przy najechaniu (P1.3) */
 .btn-primary {
-  border: 1px solid var(--accent); border-radius: 999px;
+  border: 2px solid var(--accent); border-radius: 8px;
   background: var(--accent); color: var(--accent-on);
   font: inherit; font-weight: 600; cursor: pointer;
 }
 .btn-primary:hover:not(:disabled) { background: var(--wilga-hover); border-color: var(--wilga-hover); }
 .btn-secondary {
-  border: 1px solid var(--border-strong); border-radius: 999px;
-  background: var(--surface); color: var(--text);
-  font: inherit; cursor: pointer; box-shadow: var(--shadow-sm);
+  border: 2px solid var(--ink); border-radius: 8px;
+  background: #fff; color: var(--ink);
+  font: inherit; cursor: pointer;
 }
-.btn-secondary:hover:not(:disabled) { background: var(--surface-muted); border-color: var(--text); }
+.btn-secondary:hover:not(:disabled) { background: var(--ink); border-color: var(--ink); color: #fff; }
 .btn.btn-secondary { font-weight: 600; }   /* „font: inherit” wyżej zeruje grubość z .btn */
 
 /* ———————— Komponenty (DESIGN-SYSTEM.md, sekcja 10) ————————
    Wszystkie przez :where(), czyli z zerową specyficznością: lokalne style strony (np. .panel mapy) zawsze wygrywają.
-   Same .btn-primary i .btn-secondary (wyżej) zostają bez zmian, bo używa ich mapa i historia; rozmiar daje klasa bazowa .btn. */
+   Mapa dla służb ma własną, starą kopię tego pliku w swoim repozytorium (od P1.3 nie kopiujemy tam nowej wersji). */
 :where(.btn) {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  min-height: 42px; padding: 0 18px; border-radius: var(--radius-pill);
-  border: 1px solid var(--border-strong); background: var(--surface); color: var(--text);
+  min-height: 44px; padding: 0 18px; border-radius: 8px;
+  border: 2px solid var(--ink); background: #fff; color: var(--ink);
   font: inherit; font-weight: 600; line-height: 1.2; text-decoration: none; cursor: pointer;
   transition: background-color .15s, border-color .15s, box-shadow .15s;
 }
 :where(.btn) svg { width: 18px; height: 18px; flex: none; }
 :where(.btn.btn-primary) { border-color: var(--accent); background: var(--accent); color: var(--accent-on); box-shadow: none; }
 :where(.btn.btn-primary):hover:not(:disabled) { border-color: var(--accent-hover); background: var(--accent-hover); }
-:where(.btn.btn-secondary) { border-color: var(--border-strong); box-shadow: none; }
-:where(.btn.btn-secondary):hover:not(:disabled) { background: var(--surface-muted); border-color: var(--text); box-shadow: var(--shadow-sm); }
+:where(.btn.btn-secondary) { border-color: var(--ink); box-shadow: none; }
+:where(.btn.btn-secondary):hover:not(:disabled) { background: var(--ink); border-color: var(--ink); color: #fff; }
 :where(.btn-icon) {
   display: inline-grid; place-items: center; width: 40px; height: 40px; padding: 0;
-  border: 0; border-radius: 50%; background: transparent; color: var(--text); cursor: pointer;
+  border: 0; border-radius: 8px; background: transparent; color: var(--ink); cursor: pointer;
 }
-:where(.btn-icon):hover:not(:disabled) { background: var(--surface-muted); }
+:where(.btn-icon):hover:not(:disabled) { background: var(--paper); }
 :where(.btn-icon) svg { width: 20px; height: 20px; }
 :where(.btn, .btn-icon, .btn-primary, .btn-secondary):disabled { opacity: .5; cursor: not-allowed; box-shadow: none; }
 
-/* przełącznik zakresu: szyna z opcjami; aktywna grafitowa i z cieniem (nie tylko kolor) */
+/* przełącznik zakresu: zakładki z podkreśleniem (aktywna pogrubiona z kreską 3 px, nie tylko kolor) */
 :where(.segmented) {
-  display: inline-flex; flex-wrap: nowrap; align-self: flex-start; gap: 2px; padding: 3px;
-  max-width: 100%; overflow-x: auto; scrollbar-width: none;
-  border-radius: var(--radius-pill); background: var(--surface-muted); box-shadow: inset 0 0 0 1px var(--border);
+  display: inline-flex; flex-wrap: wrap; align-self: flex-start; gap: 0 22px; padding: 0;
+  max-width: 100%; border-bottom: 1px solid var(--rule);
 }
 :where(.segmented) > button {
-  min-height: 34px; padding: 0 14px; border: 0; border-radius: var(--radius-pill);
-  background: transparent; color: var(--text-muted); font: inherit; font-size: 14px; font-weight: 500;
-  white-space: nowrap; cursor: pointer; transition: background-color .15s, color .15s;
+  min-height: 44px; padding: 0 0 2px; margin-bottom: -1px; border: 0; border-bottom: 3px solid transparent; border-radius: 0;
+  background: none; color: var(--text-muted); font: inherit; font-size: 15px; font-weight: 500;
+  white-space: nowrap; cursor: pointer;
 }
-:where(.segmented) > button:hover { color: var(--text); background: color-mix(in srgb, var(--text) 7%, transparent); }
-:where(.segmented) > button[aria-pressed="true"] { background: var(--text); color: var(--bg); font-weight: 600; box-shadow: var(--shadow-sm); }
+:where(.segmented) > button:hover { color: var(--ink); border-bottom-color: var(--rule); }
+:where(.segmented) > button[aria-pressed="true"] { color: var(--ink); font-weight: 700; border-bottom-color: var(--ink); }
 
 /* tagi i filtry */
 :where(.chip) {
-  display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 14px;
-  border: 1px solid var(--border-strong); border-radius: var(--radius-pill); background: var(--surface); color: var(--text);
-  font: inherit; font-size: 14px; font-weight: 500; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 12px;
+  border: 1px solid var(--ink); border-radius: 4px; background: #fff; color: var(--ink);
+  font: inherit; font-size: 14.5px; font-weight: 500; cursor: pointer;
 }
-:where(.chip):hover { background: var(--surface-muted); }
-:where(.chip)[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: var(--bg); }
+:where(.chip):hover { background: var(--paper); }
+:where(.chip)[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
 
 /* plakietki statusu: informacja zawsze także w tekście */
 :where(.badge) {
-  display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px; border-radius: var(--radius-pill);
+  display: inline-flex; align-items: center; gap: 5px; padding: 1px 7px; border-radius: 3px;
   font-size: 12.5px; font-weight: 600; line-height: 1.5; white-space: nowrap;
   background: var(--surface-muted); color: var(--text); box-shadow: inset 0 0 0 1px var(--border);
 }
@@ -217,17 +218,17 @@ a { color: var(--link); text-underline-offset: 3px; }
 :where(.badge.badge-warning) { background: var(--warning-soft); color: var(--warning); box-shadow: none; }
 :where(.badge.badge-danger) { background: var(--danger-soft); color: var(--danger); box-shadow: none; }
 
-/* karty i panele: głębia cieniem, nie ramką */
-:where(.panel, .card) { background: var(--surface); color: var(--text); border-radius: var(--radius-card); box-shadow: var(--shadow-sm); }
-:where(a.card, .card-interactive) { display: block; color: inherit; text-decoration: none; transition: box-shadow .2s, transform .2s; }
-:where(a.card, .card-interactive):hover { box-shadow: var(--shadow-md); transform: translateY(-3px); }
-:where(.inset) { border-radius: var(--radius-inset); background: var(--surface-subtle); }
+/* działy i karty: gruba linia u góry zamiast pudełka z cieniem (P1.3) */
+:where(.panel, .card) { background: none; color: var(--text); border-radius: 0; border-top: 4px solid var(--ink); }
+:where(a.card, .card-interactive) { display: block; color: inherit; text-decoration: none; }
+:where(a.card, .card-interactive):hover { background: var(--paper); }
+:where(.inset) { border-radius: 0; background: var(--paper); }
 
 /* tabele; klasa .blokowa: poniżej 640 px wiersze jako bloki z etykietami data-label */
-:where(.table-wrap) { overflow-x: auto; border-radius: var(--radius-inset); box-shadow: inset 0 0 0 1px var(--border); }
+:where(.table-wrap) { overflow-x: auto; border-top: 2px solid var(--ink); }
 :where(.table-wrap) table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
 :where(.table-wrap) :is(th, td) { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
-:where(.table-wrap) th { font-weight: 600; color: var(--text-muted); background: var(--surface-subtle); }
+:where(.table-wrap) th { font-weight: 700; color: var(--ink); border-bottom-color: var(--ink); }
 @media (max-width: 639px) {
   :where(.table-wrap.blokowa) thead { display: none; }
   :where(.table-wrap.blokowa) :is(tr, td) { display: block; }
@@ -236,18 +237,23 @@ a { color: var(--link); text-underline-offset: 3px; }
 
 /* pola formularzy (klasa .input; .field jest zajęte w konfiguratorze tabliczek) */
 :where(.input) {
-  width: 100%; min-height: 42px; padding: 8px 12px; border-radius: var(--radius-field);
-  border: 1px solid var(--border-strong); background: var(--bg); color: var(--text); font: inherit;
+  width: 100%; min-height: 44px; padding: 8px 12px; border-radius: 4px;
+  border: 2px solid var(--ink); background: #fff; color: var(--text); font: inherit;
 }
-:where(.input):hover { border-color: var(--text-muted); }
+:where(.input):hover { background: var(--paper); }
 :where(.input)[aria-invalid="true"] { border-color: var(--danger-dot); }
+
+/* nagłówek strony (Utility / Information Header): kreska Ink, tytuł Plex Serif, opis, podwójna linia */
+:where(.tytul-strony) { margin: 0 0 24px; padding-top: 14px; border-top: 6px solid var(--ink); }
+:where(.tytul-strony) h1 { margin: 0; font-family: var(--serif); font-weight: 700; font-size: clamp(34px, 6vw, 56px); line-height: 1.02; letter-spacing: -.03em; color: var(--ink); }
+:where(.tytul-strony) p { margin: 10px 0 0; padding-bottom: 12px; border-bottom: 3px double var(--ink); color: var(--text-muted); font-size: 16px; line-height: 1.5; }
 
 /* dialogi */
 :where(dialog.dialog) {
   width: min(100% - 32px, 46rem); max-height: calc(100% - 32px); padding: 0; border: 0;
-  border-radius: var(--radius-card); background: var(--surface); color: var(--text); box-shadow: var(--shadow-md);
+  border-radius: 0; border-top: 6px solid var(--ink); background: #fff; color: var(--text); box-shadow: var(--shadow-md);
 }
-:where(dialog.dialog)::backdrop { background: rgb(15 23 42 / 55%); }
+:where(dialog.dialog)::backdrop { background: rgb(23 32 29 / 55%); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0s !important; transition-duration: 0s !important; scroll-behavior: auto !important; }
